@@ -1,0 +1,64 @@
+
+
+.productCard {
+    background-color: white;
+    border-radius: 15px;
+    color: black;
+    padding-bottom: 5px;
+    width: 250px;
+    margin-right: 5px;
+    margin-top: 5px;
+    overflow: hidden;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.productImg {
+    border-radius: 15px 15px 0px 0px;
+    width: 100%;
+}
+
+.productDescription {
+    margin: 10px;
+    font-weight: bold;
+}
+
+.buttonsContainer {
+    margin: 10px;
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    border: 2px solid rgb(71, 64, 64);
+    border-radius: 10px;
+}
+
+.buttonMinus {
+    cursor: pointer;
+    background-color: transparent;
+    font-size: 20px;
+    width: 30px;
+    border-right: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.buttonMinus:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.countLabel {
+    font-size: 20px;
+    text-align: center;
+    width: 30px;
+}
+
+.buttonAdd {
+    cursor: pointer;
+    background-color: transparent;
+    font-size: 20px;
+    width: 30px;
+    border-left: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.buttonAdd:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
