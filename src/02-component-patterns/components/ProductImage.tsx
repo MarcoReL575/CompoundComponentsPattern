@@ -3,7 +3,12 @@ import { ProductContext } from "./ProductCard";
 import noImage from '../assets/no-image.jpg'
 import styles from '../styles/styles.module.css'
 
-export const ProductImage = ({ img = '' })=> {
+export interface ProductImageProps {
+    className?: string
+    img?: ''
+}
+
+export const ProductImage = ({ img = '', className }: ProductImageProps)=> {
     const { product } = useContext(ProductContext)
     let imgToShow: string;
 
@@ -14,8 +19,7 @@ export const ProductImage = ({ img = '' })=> {
     } else {
         imgToShow = noImage
     }
-
     return (
-        <img className={ styles.productImg } src={ imgToShow } alt="Coffe Mug" />
+        <img className={ `${styles.productImg}  ${className} ` } src={ imgToShow } alt="Coffe Mug" />
     )
 }
