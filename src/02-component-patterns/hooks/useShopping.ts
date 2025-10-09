@@ -1,20 +1,28 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import type { InitialValues, onChangeArgs, Product } from "../interfaces/interfaces"
 
-export default function useShopping() {
+interface useShoppingProps {
+  product: Product
+  onChange?: ( args: onChangeArgs ) => void
+  value?: number
+  initialValues?:InitialValues
+}
 
-    const [counter, setCounter ] = useState(0)
+export const useShopping = ({ onChange, product, value=0} : useShoppingProps ) => {
+  const [counter, setCounter ] = useState(value)
 
-    const increaseBy = (value: number)=> {
-        setCounter(prev => prev + value)
-    }
+  const increaseBy = (value: number)=> {
+    const newValue = Math.max( counter + value, 0 )
+    setCounter(newValue)
+    onChange && onChange({ count: newValue, product })
+  }
 
-    const decreaseBy = (value: number)=> {
-        setCounter(prev => prev > 0 ? prev -value : prev)
-    }
+  useEffect(()=> {
+    setCounter(value)
+  },[value])
 
   return {
     counter,
     increaseBy,
-    decreaseBy
   }
 }

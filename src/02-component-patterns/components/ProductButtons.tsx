@@ -8,7 +8,7 @@ export interface ProductButtonsProps {
 }
 
 export const ProductButtons = ({className, style}: ProductButtonsProps)=> {
-    const { counter, increaseBy, decreaseBy } = useContext(ProductContext)
+    const { counter, increaseBy } = useContext(ProductContext)
 
    return(
         <div 
@@ -17,13 +17,13 @@ export const ProductButtons = ({className, style}: ProductButtonsProps)=> {
         >
             <button 
                 className={styles.buttonMinus} 
-                onClick={()=> decreaseBy(1)}
+                onClick={()=> increaseBy(-1)}
             > - </button>
             <div className={styles.countLabel}
             > {counter} </div>
             <button 
                 className={styles.buttonAdd} 
-                onClick={()=> increaseBy(1)}
+                onClick={()=> increaseBy(+1)}
             > + </button>
         </div>
     )

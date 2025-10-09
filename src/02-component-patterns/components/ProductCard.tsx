@@ -1,7 +1,7 @@
 import styles from '../styles/styles.module.css'
-import useShopping from '../hooks/useShopping'
 import { createContext, type ReactElement } from 'react'
-import type { Product, ProductContextProps } from '../interfaces/interfaces'
+import type { onChangeArgs, Product, ProductContextProps } from '../interfaces/interfaces'
+import { useShopping } from '../hooks/useShopping'
 
 export const ProductContext = createContext({} as ProductContextProps) 
 const { Provider } = ProductContext
@@ -11,19 +11,20 @@ export interface ProductCardProps {
   children?: ReactElement | ReactElement[]
   className?: string
   style?: React.CSSProperties
+  onChange?: (args: onChangeArgs)=> void
+  value?: number
 }
 
-export function ProductCard({children, product, className, style}: ProductCardProps) {
-  const { counter, increaseBy, decreaseBy } = useShopping()
+export function ProductCard({children, product, className, style, onChange, value}: ProductCardProps) {
+  const { counter, increaseBy } = useShopping( { onChange, product, value } )
 
   return (
     <Provider value={{
       counter,
       product,
-      increaseBy,
-      decreaseBy
+      increaseBy
     }}>
-      <div className={ `${styles.productCard} ${className} `} style={style}> 
+      <div className={ `${styles.productCard} ${className} `} style={style} > 
         {children}
       </div>
     </Provider>
