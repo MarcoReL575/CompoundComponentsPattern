@@ -20,7 +20,7 @@ export default function ShoppingPage() {
           }}
         >
           {
-            ({ reset, increaseBy, isMaxCountReached, maxCount, count })=> ( 
+            ({ reset, increaseBy, isMaxCountReached, count })=> ( 
               <section className=" space-y-2 flex flex-col justify-center items-center">
                 <ProductImage className="custom-image" />
                 <ProductTitle className="text-white" />
