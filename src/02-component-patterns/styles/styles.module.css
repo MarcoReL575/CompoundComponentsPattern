@@ -31,6 +31,7 @@
     width: fit-content;
     border: 2px solid rgb(71, 64, 64);
     border-radius: 10px;
+    overflow: hidden;
 }
 
 .buttonMinus {
@@ -61,4 +62,9 @@
 
 .buttonAdd:hover {
     background-color: rgba(0, 0, 0, 0.1);
+}
+
+.disabled {
+    background-color: rgb(46, 35, 35) !important;
+    color: rgb(101, 94, 94) !important;
 }
